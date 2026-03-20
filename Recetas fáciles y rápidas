@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recetas Fáciles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>🍳 Recetas Fáciles y Baratas</h1>
+  <p>Comida deliciosa paso a paso</p>
+</header>
+
+<main>
+  <div class="receta">
+
+    <h2>🍚 Arroz con pollo fácil</h2>
+    <img src="https://source.unsplash.com/600x400/?arroz,pollo" alt="Arroz con pollo">
+
+    <h3>Ingredientes:</h3>
+    <ul>
+      <li>1 taza de arroz</li>
+      <li>2 piezas de pollo</li>
+      <li>1 tomate</li>
+      <li>1 diente de ajo</li>
+    </ul>
+
+    <h3>Preparación:</h3>
+    <ol>
+      <li>Sofríe el ajo y tomate.</li>
+      <li>Agrega el pollo y cocina 5 minutos.</li>
+      <li>Agrega el arroz y agua.</li>
+      <li>Cocina por 20 minutos.</li>
+    </ol>
+
+  </div>
+
+  <div class="receta">
+
+    <h2>🥞 Pancakes caseros</h2>
+    <img src="https://source.unsplash.com/600x400/?pancakes" alt="Pancakes">
+
+    <h3>Ingredientes:</h3>
+    <ul>
+      <li>1 taza de harina</li>
+      <li>1 huevo</li>
+      <li>1 taza de leche</li>
+    </ul>
+
+    <h3>Preparación:</h3>
+    <ol>
+      <li>Mezcla todos los ingredientes.</li>
+      <li>Vierte en sartén caliente.</li>
+      <li>Cocina ambos lados.</li>
+    </ol>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Recetas Fáciles</p>
+</footer>
+
+</body>
+</html>
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+}
+
+header {
+  background: #ff7043;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+main {
+  padding: 20px;
+}
+
+.receta {
+  background: white;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.receta img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+h2 {
+  color: #ff7043;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #333;
+  color: white;
+}
