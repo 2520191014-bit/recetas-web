@@ -2,107 +2,182 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Recetas Fáciles</title>
+  <title>Recetas Deliciosas</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
 <header>
-  <h1>🍳 Recetas Fáciles y Baratas</h1>
-  <p>Comida deliciosa paso a paso</p>
+  <h1>🍳 Recetas Deliciosas</h1>
+  <input type="text" id="buscador" placeholder="Buscar receta...">
 </header>
 
-<main>
-  <div class="receta">
+<nav>
+  <button onclick="filtrar('todas')">Todas</button>
+  <button onclick="filtrar('rapidas')">Rápidas</button>
+  <button onclick="filtrar('postres')">Postres</button>
+</nav>
 
-    <h2>🍚 Arroz con pollo fácil</h2>
-    <img src="https://source.unsplash.com/600x400/?arroz,pollo" alt="Arroz con pollo">
+<main id="contenedor">
 
-    <h3>Ingredientes:</h3>
-    <ul>
-      <li>1 taza de arroz</li>
-      <li>2 piezas de pollo</li>
-      <li>1 tomate</li>
-      <li>1 diente de ajo</li>
-    </ul>
-
-    <h3>Preparación:</h3>
-    <ol>
-      <li>Sofríe el ajo y tomate.</li>
-      <li>Agrega el pollo y cocina 5 minutos.</li>
-      <li>Agrega el arroz y agua.</li>
-      <li>Cocina por 20 minutos.</li>
-    </ol>
-
+  <!-- RECETA 1 -->
+  <div class="card rapidas">
+    <img src="https://source.unsplash.com/400x300/?pollo,comida">
+    <h2>Arroz con pollo</h2>
+    <p>Receta fácil y económica</p>
+    <button onclick="verReceta('receta1')">Ver receta</button>
   </div>
 
-  <div class="receta">
-
-    <h2>🥞 Pancakes caseros</h2>
-    <img src="https://source.unsplash.com/600x400/?pancakes" alt="Pancakes">
-
-    <h3>Ingredientes:</h3>
-    <ul>
-      <li>1 taza de harina</li>
-      <li>1 huevo</li>
-      <li>1 taza de leche</li>
-    </ul>
-
-    <h3>Preparación:</h3>
-    <ol>
-      <li>Mezcla todos los ingredientes.</li>
-      <li>Vierte en sartén caliente.</li>
-      <li>Cocina ambos lados.</li>
-    </ol>
-
+  <!-- RECETA 2 -->
+  <div class="card postres">
+    <img src="https://source.unsplash.com/400x300/?cake,dessert">
+    <h2>Torta de chocolate</h2>
+    <p>Postre delicioso</p>
+    <button onclick="verReceta('receta2')">Ver receta</button>
   </div>
 
 </main>
 
-<footer>
-  <p>© 2026 Recetas Fáciles</p>
-</footer>
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span onclick="cerrar()">&times;</span>
+    <div id="detalle"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
-
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
+  font-family: Arial;
   margin: 0;
+  background: #f4f4f4;
 }
 
 header {
+  background: linear-gradient(45deg, #ff7043, #ff9800);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header input {
+  padding: 10px;
+  width: 80%;
+  max-width: 400px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+nav {
+  text-align: center;
+  margin: 10px;
+}
+
+nav button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
   background: #ff7043;
   color: white;
-  text-align: center;
-  padding: 20px;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
   padding: 20px;
 }
 
-.receta {
+.card {
   background: white;
-  padding: 15px;
-  margin-bottom: 20px;
   border-radius: 10px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.receta img {
-  width: 100%;
-  border-radius: 10px;
-}
-
-h2 {
-  color: #ff7043;
-}
-
-footer {
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   text-align: center;
+}
+
+.card img {
+  width: 100%;
+}
+
+.card button {
+  margin: 10px;
   padding: 10px;
-  background: #333;
+  background: #ff9800;
+  border: none;
   color: white;
+  cursor: pointer;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  background: rgba(0,0,0,0.7);
+  width: 100%;
+  height: 100%;
+}
+
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+}
+function verReceta(id) {
+  let contenido = "";
+
+  if (id === "receta1") {
+    contenido = `
+      <h2>Arroz con pollo</h2>
+      <ul>
+        <li>Arroz</li>
+        <li>Pollo</li>
+      </ul>
+      <ol>
+        <li>Sofríe ingredientes</li>
+        <li>Cocina 20 min</li>
+      </ol>
+    `;
+  }
+
+  if (id === "receta2") {
+    contenido = `
+      <h2>Torta de chocolate</h2>
+      <ul>
+        <li>Harina</li>
+        <li>Chocolate</li>
+      </ul>
+      <ol>
+        <li>Mezclar</li>
+        <li>Hornear</li>
+      </ol>
+    `;
+  }
+
+  document.getElementById("detalle").innerHTML = contenido;
+  document.getElementById("modal").style.display = "block";
+}
+
+function cerrar() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function filtrar(tipo) {
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(card => {
+    if (tipo === "todas" || card.classList.contains(tipo)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
 }
